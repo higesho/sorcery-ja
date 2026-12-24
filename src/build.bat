@@ -1,14 +1,19 @@
 @echo off
+rem build.bat [3|4] [test]   番号なし=第1・2部
 call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars32.bat" >nul
 cd /d "%~dp0"
-set O=..\build\release
-set OUT=..\build\winmm.dll
-set DEF=
+set PART=
+if "%1"=="3" set PART=3
+if "%1"=="4" set PART=4
+if not "%PART%"=="" shift
+set O=..\build\release%PART%
+set OUT=%O%\winmm.dll
+set DEF=/DPART=0%PART%
 set EXTRA=
 if "%1"=="test" (
-  set O=..\build\test
-  set OUT=..\build\test\winmm.dll
-  set DEF=/DSRJP_TEST
+  set O=..\build\test%PART%
+  set OUT=..\build\test%PART%\winmm.dll
+  set DEF=/DSRJP_TEST /DPART=0%PART%
   set EXTRA=testio.c
 )
 if not exist %O% mkdir %O%

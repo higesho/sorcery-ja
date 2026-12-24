@@ -1,13 +1,37 @@
 #pragma code_page(65001)
 #include <winver.h>
+#if PART == 3
+#define T_TEXT "..\\build\\text3.bin"
+#define T_IMAGE "..\\build\\image3.bin"
+#define T_NAME "Sorcery! Part 3 日本語化パッチ（非公式）"
+#define T_ID "Sorcery3_JP"
+#elif PART == 4
+#define T_TEXT "..\\build\\text4.bin"
+#define T_IMAGE "..\\build\\image4.bin"
+#define T_NAME "Sorcery! Part 4 日本語化パッチ（非公式）"
+#define T_ID "Sorcery4_JP"
+#else
+#define T_TEXT "..\\build\\text.bin"
+#define T_IMAGE "..\\build\\image.bin"
+#define T_NAME "Sorcery! Parts 1 & 2 日本語化パッチ（非公式）"
+#define T_ID "Sorcery_JP"
+#endif
 #ifndef SRJP_TEST
-1 RCDATA "..\\build\\text.bin"
+1 RCDATA T_TEXT
+7 RCDATA T_IMAGE
+#if PART >= 3
+2 RCDATA "..\\build\\font34.bin"
+3 RCDATA "..\\build\\font34_0.png"
+4 RCDATA "..\\build\\font34_1.png"
+5 RCDATA "..\\build\\font34_2.png"
+6 RCDATA "..\\build\\font34_3.png"
+#else
 2 RCDATA "..\\build\\font.bin"
 3 RCDATA "..\\build\\font0.png"
 4 RCDATA "..\\build\\font1.png"
 5 RCDATA "..\\build\\font2.png"
 6 RCDATA "..\\build\\font3.png"
-7 RCDATA "..\\build\\image.bin"
+#endif
 #endif
 
 1 VERSIONINFO
@@ -21,11 +45,11 @@ BEGIN
     BLOCK "041104B0"
     BEGIN
       VALUE "CompanyName", "higesho"
-      VALUE "ProductName", "Sorcery! Parts 1 & 2 日本語化パッチ（非公式）"
-      VALUE "FileDescription", "Sorcery! Parts 1 & 2 日本語化パッチ（非公式）"
+      VALUE "ProductName", T_NAME
+      VALUE "FileDescription", T_NAME
       VALUE "FileVersion", "1.0.0.0"
       VALUE "ProductVersion", "1.0"
-      VALUE "InternalName", "Sorcery_JP"
+      VALUE "InternalName", T_ID
       VALUE "OriginalFilename", "winmm.dll"
       VALUE "Comments", "https://higesho.github.io/sorcery-ja/"
     END

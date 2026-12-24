@@ -158,7 +158,7 @@ uint8_t *image_make(const void *p, int n, int w, int h, int bc3)
     uint32_t i, k; uint64_t key; uint8_t *d; if (!image_load()) return NULL;
     for (i = 0; i < NE && E[i].size != (uint32_t)n; i++); if (i == NE) return NULL;
     key = poly(p, n); for (; i < NE && !(E[i].key == key && E[i].size == (uint32_t)n); i++); if (i == NE) return NULL;
-    if (!(d = (uint8_t*)malloc(4 * w * h))) return NULL; g_big = bc3 && w >= 2048 && h >= 2048; if (g_big) memset(g_mark, 0, sizeof g_mark);
+    if (!(d = (uint8_t*)malloc(4 * w * h))) return NULL; g_big = bc3 == 1 && w >= 2048 && h >= 2048; if (g_big) memset(g_mark, 0, sizeof g_mark);
     unpack((const uint8_t*)p, bc3, w, h, d);
     for (k = 0; k < E[i].n; k++) { const op_t *o = &O[E[i].first + k]; int y;
         if (g_big) mark(o, w, h);

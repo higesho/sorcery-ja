@@ -90,8 +90,8 @@ static HRESULT WINAPI h_folder(REFIID id, DWORD f, HANDLE t, PWSTR *o)
 /* 訳の表と字の表は、作り直さずに試せるようファイルから読む */
 const uint8_t *test_file(int id, uint32_t *len)
 {
-    static uint8_t *c[8]; static uint32_t n[8]; char f[MAX_PATH]; FILE *h; if (id < 1 || id > 7) return NULL;
-    if (!c[id]) { if (id == 1) sprintf(f, "%s\\..\\build\\text.bin", g_dir); else if (id == 7) sprintf(f, "%s\\..\\build\\image.bin", g_dir); else if (id == 2) sprintf(f, "%s\\..\\build\\font.bin", g_dir); else sprintf(f, "%s\\..\\build\\font%d.png", g_dir, id - 3);
+    static uint8_t *c[8]; static uint32_t n[8]; char f[MAX_PATH]; FILE *h; const char *P = PART == 3 ? "3" : PART == 4 ? "4" : "", *Q = PART >= 3 ? "34" : "", *U = PART >= 3 ? "_" : ""; if (id < 1 || id > 7) return NULL;
+    if (!c[id]) { if (id == 1) sprintf(f, "%s\\..\\build\\text%s.bin", g_dir, P); else if (id == 7) sprintf(f, "%s\\..\\build\\image%s.bin", g_dir, P); else if (id == 2) sprintf(f, "%s\\..\\build\\font%s.bin", g_dir, Q); else sprintf(f, "%s\\..\\build\\font%s%s%d.png", g_dir, Q, U, id - 3);
         if (!(h = fopen(f, "rb"))) return NULL; fseek(h, 0, SEEK_END); n[id] = ftell(h); rewind(h); c[id] = (uint8_t*)malloc(n[id] + 1); fread(c[id], 1, n[id], h); fclose(h); }
     *len = n[id]; return c[id];
 }
@@ -115,7 +115,7 @@ void testio_init(void)
     if (!GetEnvironmentVariableA("SRJP_TEST", g_dir, MAX_PATH)) return;
     sprintf(p, "%s\\log.txt", g_dir); g_log = CreateFileA(p, GENERIC_WRITE, 3, &sa, CREATE_ALWAYS, 0, NULL); sprintf(p, "%s\\runs.txt", g_dir); g_runs = CreateFileA(p, GENERIC_WRITE, 3, &sa, CREATE_ALWAYS, 0, NULL);
     g_on = 1; g_english = GetEnvironmentVariableA("SRJP_EN", p, 9) > 0; InitializeCriticalSection(&g_cs); AddVectoredExceptionHandler(1, veh);
-    h = CreateFileMappingA(INVALID_HANDLE_VALUE, NULL, PAGE_READWRITE, 0, 4096, "SRJP_TESTIO"); S = (shm_t*)MapViewOfFile(h, FILE_MAP_ALL_ACCESS, 0, 0, sizeof(shm_t)); memset(S, 0, sizeof *S);
+    h = CreateFileMappingA(INVALID_HANDLE_VALUE, NULL, PAGE_READWRITE, 0, 4096,  (PART == 3 ? "SRJP_TESTIO3" : PART == 4 ? "SRJP_TESTIO4" : "SRJP_TESTIO")); S = (shm_t*)MapViewOfFile(h, FILE_MAP_ALL_ACCESS, 0, 0, sizeof(shm_t)); memset(S, 0, sizeof *S);
     CreateThread(NULL, 0, th, NULL, 0, NULL);
 }
 void *testio_proc(const char *n, void *real)
